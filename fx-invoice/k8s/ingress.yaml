@@ -1,0 +1,18 @@
+# Only the invoice API is public; fx-service is reachable inside the cluster only.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: fx-invoice
+  namespace: fx-invoice
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /api/invoice
+            pathType: Prefix
+            backend:
+              service:
+                name: invoice-service
+                port:
+                  number: 80
