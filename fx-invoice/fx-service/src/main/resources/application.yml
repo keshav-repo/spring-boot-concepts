@@ -1,0 +1,40 @@
+server:
+  port: 8081
+  shutdown: graceful
+
+spring:
+  application:
+    name: fx-service
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+logging:
+  structured:
+    format:
+      console: logstash
+
+---
+spring:
+  config:
+    activate:
+      on-profile: human-logs
+logging:
+  structured:
+    format:
+      console: ""
+  pattern:
+    level: "%5p [%X{requestId:-}]"
