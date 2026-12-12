@@ -27,6 +27,13 @@ public class EmployeeController {
     // Read all
     @GetMapping
     public List<Employee> getAllEmployees() {
+        byte[] spike = new byte[800 * 1024 * 1024];
+
+        // Touch the memory so it is actually used
+        for (int i = 0; i < spike.length; i += 4096) {
+            spike[i] = 1;
+        }
+
         return employeeService.getAllEmployees();
     }
 

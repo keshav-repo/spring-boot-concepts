@@ -7,3 +7,5 @@ spring-batch/rest-api/.mvn/wrapper/maven-wrapper.jar
 *.jar
 springboot-cassandra-docker/.mvn/wrapper/maven-wrapper.jar
 access.log
+
+*.DS_Store
